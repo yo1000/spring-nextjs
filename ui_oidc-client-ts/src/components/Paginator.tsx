@@ -2,17 +2,20 @@
 
 import {ArrowLongLeftIcon, ArrowLongRightIcon} from '@heroicons/react/20/solid'
 
-type PaginatorProps = {
-    empty: boolean;
-    first: boolean;
-    last: boolean;
-    page: number;
+export type PageProps = {
     size: number;
+    number: number;
+    totalElements: number;
     totalPages: number;
     onClick: (page: number) => void;
 };
 
-export default function Paginator({empty, first, last, page = 0, size, totalPages = 1, onClick}: PaginatorProps) {
+export default function Paginator({size, number = 0, totalElements, totalPages = 1, onClick}: PageProps) {
+    const page = number;
+    const first = number === 0;
+    const last = number === totalPages - 1;
+    const empty = totalElements === 0;
+
     const initArray = (from: number, to: number) => {
         const a = new Array<number>();
         for (let i = from; i <= to; i++) {

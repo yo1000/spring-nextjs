@@ -1,4 +1,4 @@
-FROM amazoncorretto:21 as builder
+FROM amazoncorretto:25 as builder
 
 ARG SRC
 ARG VERSION=1
@@ -15,7 +15,7 @@ RUN /opt/app/mvnw \
     clean package
 
 
-FROM amazoncorretto:21 as runner
+FROM amazoncorretto:25 as runner
 
 ARG VERSION=1
 

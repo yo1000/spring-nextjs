@@ -1,18 +1,11 @@
 'use client';
 
 import {useState} from "react";
-import Paginator from "@/components/Paginator";
+import Paginator, {PageProps} from "@/components/Paginator";
 
 export type PagedData<T> = {
     content: T[] | null | undefined;
-    empty: boolean;
-    first: boolean;
-    last: boolean;
-    number: number;
-    numberOfElements: number;
-    size: number;
-    totalElements: number;
-    totalPages: number;
+    page: PageProps;
 };
 
 type TableProps<T> = {
@@ -142,13 +135,11 @@ export default function Table<T>({data, searchLabel = "Keyword", onSearch, onAdd
                         </div>
                     </div>
                 </div>
-                {data && data.content
-                    ? (<Paginator empty={data.empty}
-                                  first={data.first}
-                                  last={data.last}
-                                  page={data.number}
-                                  size={data.size}
-                                  totalPages={data.totalPages}
+                {data
+                    ? (<Paginator size={data.page?.size}
+                                  number={data.page?.number}
+                                  totalElements={data.page?.totalElements}
+                                  totalPages={data.page?.totalPages}
                                   onClick={(page) => onClickPage(keyword, page)}/>)
                     : <></>
                 }

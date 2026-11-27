@@ -24,7 +24,9 @@ How to Run
 ----------------------------------------------------------------------------------------------------
 
 ```bash
-docker compose down && docker compose up --build  
+docker compose down && \
+docker compose build --no-cache && \
+docker compose up
 ```
 
 
@@ -34,7 +36,11 @@ How to Run for Dev
 ### Preparation
 
 ```bash
-docker compose up
+docker compose up \
+  postgres \
+  dbgate \
+  keycloak \
+  keycloak-setup
 ```
 
 ### API (Java - Spring Boot)
